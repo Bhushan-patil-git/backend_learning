@@ -9,9 +9,14 @@ dotenv.config({
 
 
 
-connectDB()
+await connectDB();
 
+const { app } = await import("./app.js");
+const port = process.env.PORT || 8000;
 
+app.listen(port, () => {
+    console.log(`Server listening on port ${port}`);
+});
 
 
 
